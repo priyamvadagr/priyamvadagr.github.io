@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyamvada Guha Roy — Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #14365D;
+    --navy-light: #303234;
+    --accent: #3B7DD8;
+    --ink: #1A1A1A;
+    --body: #4A4A4A;
+    --muted: #8A8A8A;
+    --border: #E2E2E2;
+    --surface: #F8F7F5;
+    --white: #FFFFFF;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Libre Franklin', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--body);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 15px;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: #14365D20;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  nav .logo {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: lowercase;
+    transition: color 0.25s;
+  }
+
+  nav ul a:hover { color: var(--navy-light); }
+
+  /* FULL-BLEED SECTION WRAPPERS */
+  .section-wrap {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10rem 6rem;
+  }
+
+  .section-wrap:nth-child(odd) {
+    background: var(--white);
+  }
+
+  .section-wrap:nth-child(even) {
+    background: var(--surface);
+  }
+
+  .section-wrap .content {
+    max-width: 920px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* HERO */
+  .hero-wrap {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem;
+    padding-top: calc(56px + 6rem);
+  }
+
+  .hero {
+    max-width: 1060px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .hero-text h1 {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 450;
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 1.25rem;
+    white-space: nowrap;
+  }
+
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--navy);
+  }
+
+  .hero-text .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-text p {
+    color: var(--body);
+    font-size: 15.5px;
+    line-height: 1.85;
+    max-width: 440px;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 2.75rem;
+  }
+
+  .hero-links a {
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--navy);
+    padding: 0.7rem 1.6rem;
+    border: 1px solid var(--navy);
+    border-radius: 2px;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-links a:hover {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .hero-links a.primary {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .hero-links a.primary:hover {
+    background: var(--navy-light);
+    border-color: var(--navy-light);
+  }
+
+  .hero-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .photo-frame {
+    width: 280px;
+    height: 340px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-placeholder {
+    font-family: var(--serif);
+    font-size: 72px;
+    font-weight: 400;
+    color: var(--border);
+    user-select: none;
+  }
+
+  /* SECTION TYPOGRAPHY */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--navy-light);
+    margin-bottom: 1rem;
+  }
+
+  .content h2 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--navy);
+    margin-bottom: 3.5rem;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-grid p {
+    margin-bottom: 1.4rem;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .about-grid p:last-child {
+    margin-bottom: 0;
+  }
+
+  .details-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 0.25rem;
+  }
+
+  .details-list li {
+    border-left: 2px solid var(--border);
+    padding-left: 1.25rem;
+  }
+
+  .details-list .label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .details-list .value {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* PUBLICATIONS */
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pub-item {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .pub-item:first-child { border-top: 1px solid var(--border); }
+
+  .pub-year {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--muted);
+    padding-top: 3px;
+  }
+
+  .pub-details h3 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.55;
+  }
+
+  .pub-details .authors {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .pub-details .authors strong {
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  .pub-journal {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--body);
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info p {
+    margin-bottom: 1rem;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 3.5rem;
+  }
+
+  .contact-links a {
+    font-size: 14px;
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 400;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: opacity 0.2s;
+  }
+
+  .contact-links a:hover { opacity: 0.7; }
+
+  .contact-links a::before {
+    content: '→';
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  footer {
+    width: 100%;
+    padding: 2.5rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  footer a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: var(--navy); }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-wrap {
+      padding: 7rem 2.5rem 4rem;
+    }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      max-width: 520px;
+    }
+    .hero-text h1 { font-size: 38px; white-space: normal; }
+    .hero-text p { max-width: 100%; }
+    .hero-photo { order: -1; }
+    .photo-frame { width: 220px; height: 270px; }
+    .section-wrap { padding: 5rem 2rem; min-height: auto; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .pub-item { grid-template-columns: 50px 1fr; }
+    .pub-journal { grid-column: 2; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-links { padding-top: 0; }
+    nav .inner { padding: 0 1.5rem; }
+    nav ul { gap: 1.25rem; }
+    nav ul a { font-size: 12px; }
+    footer { padding: 2rem 2rem; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-wrap { padding: 6rem 1.25rem 3rem; }
+    .hero-text h1 { font-size: 32px; }
+    .section-wrap { padding: 4rem 1.25rem; }
+    .content h2 { font-size: 28px; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <a href="#" class="logo">Priyamvada Guha Roy</a>
+    <ul>
+      <li><a href="#about">about</a></li>
+      <li><a href="#publications">publications</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="subtitle fade-in">Ph.D. Candidate · Human Genetics · Systems Immunology</div>
+      <h1 class="fade-in delay-1">Priyamvada <em>Guha Roy</em></h1>
+      <p class="fade-in delay-2">
+        Applied computational biologist working at the intersection of computational biology, human genetics, and systems immunology — leveraging multi-omics data to decode immune regulation and disease mechanisms. Currently at Jishnu lab @ Pitt.
+      </p>
+      <div class="hero-links fade-in delay-3">
+        <a href="#contact" class="primary">Get in touch</a>
+        <a href="Priyamvada_Guha_Roy.pdf">Download CV</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-frame">
+        <img src="PRG_image.jpg" alt="Priyamvada Guha Roy">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section-wrap" id="about">
+  <div class="content">
+    <div class="section-label">About</div>
+    <h2>Research &amp; background</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div>
+        <p>
+          My research sits at the intersection of computational biology, human genetics, and immunology. I integrate protein interaction networks, machine learning, and statistical modeling to identify biomarkers and therapeutic targets with potential clinical impact.
+        </p>
+        <p>
+          As an applied computational biologist, I analyze multi-omics datasets — proteomics, transcriptomics, genomics, and single-cell data — to uncover molecular mechanisms underlying autoimmunity, viral infection, and vaccine response.
+        </p>
+        <p>
+          Skilled in Python, R, network analysis, machine learning, and large-scale data integration, I aim to use computational approaches to understand immune regulation and advance precision medicine. I'm open to research collaborations and opportunities in computational biology, machine learning for biology, and systems immunology.
+        </p>
+      </div>
+      <ul class="details-list">
+        <li>
+          <div class="label">Institution</div>
+          <div class="value">University of Pittsburgh</div>
+        </li>
+        <li>
+          <div class="label">Department</div>
+          <div class="value">Center for Systems Immunology <br> Human Genetics</div>
+        </li>
+        <li>
+          <div class="label">Focus areas</div>
+          <div class="value">Computational biology, human genetics, systems immunology, translational research</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- PUBLICATIONS -->
+<div class="section-wrap" id="publications">
+  <div class="content">
+    <div class="section-label">Publications</div>
+    <h2>Selected works</h2>
+    <div class="divider"></div>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div class="pub-details">
+          <h3>A comprehensive 3D viral–host protein interactome reveals mechanisms of structural mimicry</h3>
+          <div class="authors"><strong>P. Guha Roy*</strong>, L. Li*, Y. Liu, Z. Zhang, D. Xiong, R. Savan, N.S. Gokhale, L.M. Schang, J. Das, H. Yu</div>
+        </div>
+        <div class="pub-journal">bioRxiv</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div class="pub-details">
+          <h3>Multi-modal integration of protein interactomes with genomic and molecular data discovers distinct RA endotypes</h3>
+          <div class="authors">J. Rahimikollu*, <strong>P. Guha Roy*</strong>, A. Kishore, D.M. Lee, L.A. Vanderlinden, K. Nazarali, F. Zhang, D.P. Ascherman, D.M. Schwartz, L. Moreland, J. Das</div>
+        </div>
+        <div class="pub-journal">Arthritis &amp; Rheumatology</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div class="pub-details">
+          <h3>Uncovering cell-type-specific immunomodulatory variants and molecular phenotypes in COVID-19 using structurally resolved protein networks</h3>
+          <div class="authors">P. Chhibbar*, <strong>P. Guha Roy*</strong>, M.K. Harioudh*, D.J. McGrail, D. Yang, H. Singh, R. Hinterleitner, Y.-N. Gong, S.S. Yi, N. Sahni, S.N. Sarkar, J. Das</div>
+        </div>
+        <div class="pub-journal">Cell Reports</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section-wrap" id="contact">
+  <div class="content">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">Contact</div>
+        <h2>Let's connect</h2>
+        <div class="divider"></div>
+        <div class="contact-info">
+          <p>I'm currently exploring postdoctoral opportunities and am always open to collaborations and conversations at the intersection of computation biology and immunology. Feel free to get in touch.</p>
+        </div>
+      </div>
+      <div class="contact-links">
+        <a href="#" id="email-link">Email</a>
+        <a href="https://scholar.google.com/citations?hl=en&user=UhnAm0cAAAAJ">Google Scholar</a>
+        <a href="https://github.com/priyamvadagr">GitHub</a>
+        <a href="https://www.linkedin.com/in/priyamvadaguharoy">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>&copy; 2026 Priyamvada Guha Roy</span>
+  <span>Built with care at Jishnu lab</span>
+</footer>
+
+<!-- SCROLL ANIMATIONS & EMAIL OBFUSCATION -->
+<script>
+  // Email obfuscation — bots can't scrape this
+(function() {
+    var u = 'prg65';
+    var d = 'pitt.edu';
+    var el = document.getElementById('email-link');
+    el.href = 'mai' + 'lto:' + u + '@' + d;
+  })();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.section-wrap, .pub-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
